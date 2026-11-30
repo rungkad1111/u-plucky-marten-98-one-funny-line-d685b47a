@@ -15,6 +15,10 @@ LINE = "My therapist says I use humour to deflect. I told her that's the funnies
 
 
 def main():
+    # Self-check the published gate before writing: UTF-8 text of
+    # 1 to 200 characters, not only white space.
+    if not (1 <= len(LINE) <= 200 and LINE.strip()):
+        raise ValueError("entry line fails the 1-200 character gate")
     out_dir = "/output"
     os.makedirs(out_dir, exist_ok=True)
     path = os.path.join(out_dir, "entry.txt")
